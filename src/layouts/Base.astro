@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+const { title, description, path = '/', type = 'website', schema } = Astro.props;
+const site = 'https://divyeshbuilds.github.io/january-pause-astro';
+const url = site + path;
+const fullTitle = title === 'The January Pause' ? 'The January Pause | No-Spend January 2027 & No Buy Challenge' : `${title} | The January Pause`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+<link rel="icon" type="image/svg+xml" href="/january-pause-astro/favicon.svg" />
+<link rel="alternate" type="application/rss+xml" title="The January Pause RSS" href="/january-pause-astro/rss.xml" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={site + '/og.svg'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="/january-pause-astro/">The January <span>Pause</span></a>
+<nav><a href="/january-pause-astro/">Home</a><a href="/january-pause-astro/checklist/">Checklist</a><a href="/january-pause-astro/rss.xml">RSS</a></nav>
+</div></header>
+<main class="wrap"><slot /></main>
+<footer class="site"><div class="wrap">The January Pause — a calm no-spend January, one day at a time. General budgeting education, not financial advice.</div></footer>
+</body></html>
