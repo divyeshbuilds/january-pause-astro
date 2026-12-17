@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+const days = Array.from({length:31},(_,i)=>i+1);
+---
+<Base title="Free No-Spend January Checklist + 31-Day Tracker" description="Printable no-spend January checklist and 31-day tracker: rules, essentials, subscription sweep, free-fun menu, and wishlist waiting rule." path="/checklist/">
+<article class="post">
+<h1>Free No-Spend January Checklist</h1>
+<p class="lede">Print this page or save it. Tick one box a day — a 27-out-of-31 month is a win.</p>
+<div class="check"><h2 style="margin-top:0">Before January</h2><ul>
+<li>Pick your level: Essentials Only / Essentials + One Treat / Category Pause</li>
+<li>List essentials and due dates (bills, groceries, transport, medicine)</li>
+<li>Pause unused subscriptions</li>
+<li>Write a free-fun menu — 8+ ideas, 2 on the calendar each week</li>
+<li>Start a dated wishlist (nothing bought until February + 72-hour re-check)</li>
+<li>Choose two grocery days; shop pantry-first</li>
+<li>Remove saved cards + sale notifications from your phone</li>
+</ul></div>
+<h2>31-day tracker</h2>
+<div class="tracker">{days.map(d=><div>{d}</div>)}</div>
+<p>Slipped? Write the trigger in one line, keep going tomorrow. The streak that matters is the restart.</p>
+<a class="btn" href="#" onclick="window.print();return false;">Print checklist</a>
+</article>
+</Base>

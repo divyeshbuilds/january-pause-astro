@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { articles } from '../data/articles';
+const schema = {"@context":"https://schema.org","@type":"WebSite","name":"The January Pause","url":"https://divyeshbuilds.github.io/january-pause-astro/","description":"No-spend January and no-buy challenge guides, checklists, and pantry-first dinners."};
+---
+<Base title="The January Pause" description="No-spend January 2027 guides: setup checklist, pantry-first dinners, and an impulse-buying reset with the wishlist waiting rule." path="/" schema={schema}>
+<section class="hero">
+<div class="kicker">No-Spend January 2027</div>
+<h1>Pause the spending.<br/>Keep the life.</h1>
+<p>A calm, practical no-buy month: clear rules, pantry-first dinners, free fun, and a wishlist rule that stops impulse buys before they happen.</p>
+<a class="btn" href="/january-pause-astro/checklist/">Get the free checklist</a>
+<a class="btn ghost" href="#guides">Read the guides</a>
+</section>
+<h2 id="guides" style="font-family:Georgia,serif;color:#173f35">Start here</h2>
+<div class="grid">
+{articles.map(a => (
+<article class="card">
+<span class="emoji">{a.emoji}</span><span class="tag">{a.tag}</span>
+<h2><a href={`/january-pause-astro/blog/${a.slug}/`}>{a.title}</a></h2>
+<p>{a.description}</p>
+<div class="meta">{a.read} · Updated Dec 2026</div>
+</article>))}
+</div>
+</Base>
