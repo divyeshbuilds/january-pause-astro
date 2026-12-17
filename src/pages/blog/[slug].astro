@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articles } from '../../data/articles';
+export function getStaticPaths(){ return articles.map(a=>({params:{slug:a.slug},props:{a}})); }
+const { a } = Astro.props;
+const others = articles.filter(x=>x.slug!==a.slug);
+const schema = {"@context":"https://schema.org","@type":"Article","headline":a.title,"description":a.description,"datePublished":a.date,"author":{"@type":"Organization","name":"The January Pause"}};
+---
+<Base title={a.title} description={a.description} path={`/blog/${a.slug}/`} type="article" schema={schema}>
+<article class="post">
+<span class="emoji" style="font-size:2.4rem">{a.emoji}</span><span class="tag">{a.tag}</span>
+<h1>{a.title}</h1>
+<div class="meta">{a.read} · The January Pause</div>
+<p class="lede">{a.intro}</p>
+{a.sections.map(([h,p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+<div class="check"><h2 style="margin-top:0">Quick checklist</h2><ul>{a.checklist.map(c=><li>{c}</li>)}</ul></div>
+<div class="faq"><h2>FAQ</h2>{a.faq.map(([q,ans])=>(<details><summary>{q}</summary><p>{ans}</p></details>))}</div>
+<h2>Keep reading</h2>
+<ul>{others.map(o=><li><a href={`/january-pause-astro/blog/${o.slug}/`}>{o.title}</a></li>)}</ul>
+<p><strong>Your turn:</strong> Which rule will you start with this January? Save this guide and tick off one checklist item today.</p>
+</article>
+</Base>
