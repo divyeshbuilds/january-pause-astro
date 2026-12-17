@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://divyeshbuilds.github.io/january-pause-astro/sitemap-index.xml
